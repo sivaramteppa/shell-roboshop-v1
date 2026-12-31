@@ -29,18 +29,18 @@ do
     fi
    
     #update route53 record   
-    echo record: $r53_record
+    echo "record: $r53_record"
     aws route53 change-resource-record-sets \
-        --hosted-zone-id $hosted_zone_id \
-        --change-batch '{
+    --hosted-zone-id $hosted_zone_id \
+    --change-batch '{
         "Changes": [
             {
-            "Action": "UPSERT",
-            "ResourceRecordSet": {
-                "Name": "'$r53_record'",
-                "Type": "A",
-                "TTL": 1,
-                "ResourceRecords": [{"Value": "'$ip'"}]
+                "Action": "UPSERT",
+                "ResourceRecordSet": {
+                    "Name": "'$r53_record'",
+                    "Type": "A",
+                    "TTL": 1,
+                    "ResourceRecords": [{"Value": "'$IP'"}]
                 }
             }
         ]
