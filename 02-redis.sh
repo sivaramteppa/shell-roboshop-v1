@@ -16,16 +16,20 @@ fi
 
 mkdir -p $logs_folder
 
-echo -e "Script started execution at $(date +"%F %T")" &>> logs_file
+timestamp(){
+    date "+%F %T" 
+}
 
 validate(){
     if [ $1 -ne 0 ]; then
-        echo -e "${2}.....${R}FAILED${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [ERROR] ${2}..${R}FAILED${N}" | tee -a $logs_file
         exit 1
     else
-        echo -e "${2}.....${G}SUCCESS${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [INFO] ${2}..${G}SUCCESS${N}" | tee -a $logs_file
     fi
 }
+
+echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
 dnf module disable redis -y &>> $logs_file
 dnf module enable redis:7 -y &>> $logs_file
