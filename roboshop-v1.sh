@@ -2,7 +2,7 @@
 ami_id="ami-0055977a6e828a4f4"
 instance_type="t3.micro"
 domain_name="sivapractice.online"
-hosted_zone_id="Z08583292I1ZG4DJBMG9P"
+hosted_zone_id="Z09371671B8K4E36847JW"
 
 for instance in $@
 do
